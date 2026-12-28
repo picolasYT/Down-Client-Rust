@@ -1,29 +1,47 @@
-# Down Client Rust – Horizon Legacy
+# Down Client Rust – Horizon Legacy 0.2.0
 
-Experimental Rust port of Down Client for the legacy Horizon native mod format, **.hnmod**. First milestone (v0.1.0); not feature parity with the Java client.
+Experimental native Rust port for the **.hnmod** legacy format. Targets Nightly November 13 2026 (commit `9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0`, API 415). October legacy releases remain available under v0.1.0.
 
-## Features
-- Modular HUD: watermark, FPS and 1% low, coordinates and compass, CPS, keystrokes.
-- Zoom (hold C and scroll to adjust); configurable keybinds, right Shift toggles HUD.
-- Options > Mods > Down Client Rust: individual persistent toggles.
-- Local session waypoints: add/select/list/remove with current coordinates and distance in the same dimension.
-- Local tick-based reminder (initial nonblocking macro action), cancel and module commands.
+## Functional modules and modes
+- **HUD** — `hud`
+- **FPS** — `fps`
+- **Coordinates** — `coordinates`
+- **CPS** — `cps`
+- **Keystrokes** — `keystrokes`
+- **Waypoints** — `waypoints`
+- **Zoom** — `zoom`
+- **Sprint** — `sprint`
+- **Sneak** — `sneak`
+- **Parkour** — `parkour`
+- **SafeWalk** — `safe-walk`
+- **Viewmodel** — `viewmodel`
+- **No Render** — `no-render`
+- **No Interact** — `no-interact`
+- **Fake Coords** — `fake-coords`
+- **Fullbright** — `fullbright`
+- **FPS Boost** — `fps-boost`
+- **Nametags** — `nametags`
+- **ESP (outline)** — `esp`
+- **Item ESP** — `item-esp`
+- **Storage ESP** — `storage-esp`
+- **Block ESP** — `block-esp`
+- **Block Search** — `block-search`
+- **Better Tooltips** — `better-tooltips`
+- **World (highlight)** — `world`
+- **Name Censor** — `name-censor`
+- **Tracers (tracked entities)** — `tracers`
+- **Panic Mode** — `panic`
+
+See [COMPATIBILITY.md](COMPATIBILITY.md) for **every original built-in module**, exact scope and unfinished modules. This is not full equivalence. No placeholder toggles for unfinished modules.
 
 ## Commands
-- /down modules
-- /down toggle hud|fps|coordinates|cps|keystrokes|waypoints|zoom
-- /down waypoint add Base
-- /down waypoint select Base
-- /down waypoint list
-- /down waypoint remove Base
-- /down remind 100 Test
-- /down cancel
+- /down modules; /down toggle <module>
+- /down waypoint add Base; /down waypoint select Base; /down waypoint list; /down waypoint remove Base
+- /down search minecraft:diamond_ore
+- /down coords 10000 0 10000
+- /down censor Username
+- /down remind 100 Test; /down cancel
 
-## Installation
-For the legacy Horizon Nightly from October 30, 2026, commit `ba6344a59cb9e755b730dcf02285fc0d33b97d3c` (Minecraft-compatible game 26.3), with native hook API 3. Download the .hnmod from Releases and install it as a native mod on a compatible legacy launcher/instance. Build in Options > Mods after reviewing the Rust sources and accepting the native-code warning yourself. Native mods run with your computer account permissions and are not sandboxed. This is not a Java .jar, newer .hmod or standalone executable. No Mojang assets are included. Horizon compiles the bundle against the pinned SDK.
+Options > Mods > Down Client Rust exposes module toggles. C holds zoom; scroll adjusts zoom; right Shift toggles HUD; End toggles panic mode.
 
-## Build
-`cargo test` runs isolated Rust tests. `python tools/package.py` creates the deterministic source bundle in target/. CI stages the pinned real Horizon sources and checks the actual patched client before release. Gameplay on the graphical client is a separate check.
-
-## Scope of port
-The original Java project's complete addon API, macro editor, packet/payload tooling, combat/movement and other render modules are not ported in this milestone. Waypoints are session-local, not persisted across worlds. The source is GPL-3.0; see LICENSE and CREDITS.md.
+Install the .hnmod using a compatible legacy Horizon instance. Review the Rust sources before accepting the launcher's trust prompt: native mods are unsandboxed and run with the user's permissions. No Minecraft assets or game executables are included. Run `cargo test` for unit tests, `python tools/package.py` to reproduce the bundle. CI stages the pinned source, publishes an explicitly experimental prerelease, and compiles the staged client. Graphical gameplay requires separate verification.

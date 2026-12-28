@@ -8,7 +8,7 @@ mod=spec["mod"]
 assert mod["id"]==bundle.name
 for injection in spec["injection"]:
     assert (bundle/injection["helper"]).is_file()
-files={"horizon-native.json":(json.dumps(dict(schema=1,id=mod["id"],version=mod["version"],game=compat["game"],horizon=compat["horizon_revision"],mixins=compat["horizon_mixins_revision"],hooks=compat["hooks"]),sort_keys=True,indent=2)+"\n").encode()}
+files={"horizon-native.json":(json.dumps(dict(schema=1,id=mod["id"],version=mod["version"],game=compat["game"],horizon=compat["horizon_revision"],mixins=compat["horizon_mixins_revision"]),sort_keys=True,indent=2)+"\n").encode()}
 for p in bundle.iterdir():
     if p.suffix in (".rs",".toml"):
         files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
