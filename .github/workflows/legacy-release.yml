@@ -51,9 +51,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.3.0 >/dev/null 2>&1; then
-            gh release upload v0.3.0 target/down-client-0.3.0.hnmod target/SHA256SUMS --clobber
-            gh release edit v0.3.0 --notes "Experimental source-native HNMOD. Rust core tests and patched native client build passed; graphical gameplay not verified. Expanded milestone; see COMPATIBILITY.md."
+          if gh release view v0.4.0 >/dev/null 2>&1; then
+            gh release upload v0.4.0 target/down-client-0.4.0.hnmod target/SHA256SUMS --clobber
+            gh release edit v0.4.0 --notes "Experimental source-native HNMOD. Rust core tests and patched native client build passed; graphical gameplay not verified. Expanded milestone; see COMPATIBILITY.md."
           else
-            gh release create v0.3.0 target/down-client-0.3.0.hnmod target/SHA256SUMS --title "Down Client Rust 0.3.0 – Legacy Horizon" --notes "Experimental source-native HNMOD for Horizon legacy Nightly 9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0. Core tests and patched native client build passed; graphical gameplay not verified. Expanded milestone, not full Java parity." --prerelease
+            gh release create v0.4.0 target/down-client-0.4.0.hnmod target/SHA256SUMS --title "Down Client Rust 0.4.0 – Legacy Horizon" --notes "Experimental source-native HNMOD for Horizon legacy Nightly 9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0. Core tests and patched native client build passed; graphical gameplay not verified. Expanded milestone, not full Java parity." --prerelease
           fi

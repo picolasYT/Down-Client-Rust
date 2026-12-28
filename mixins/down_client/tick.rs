@@ -20,7 +20,7 @@ fn down_tick(game:&mut crate::game::Game<'_>){
     if graphics_changed {drop(s);game.apply_ui_settings();s=m::state();}
     if !on||game.native_player().is_none(){s.waypoints.clear();s.selected=None;s.reminder=None;s.zoom_held=false;s.scan.reset();s.highlight=None;return;}
     if !game.native_playing(){s.zoom_held=false;}
-    if s.active(20)||s.active(21)||s.active(22)||s.active(45){
+    if s.active(20)||s.active(21)||s.active(22)||s.active(45)||s.active(46){
         if let Some(p)=game.native_player(){
             s.scan.begin([p.x.floor() as i32,p.y.floor() as i32,p.z.floor() as i32]);
             let target=s.target_block.clone();

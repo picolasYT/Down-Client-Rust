@@ -18,16 +18,16 @@ Pinned Horizon Nightly 2026-11-13, `9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0`, l
 | Waypoints | Implemented mode — Session-local navigation, HUD, world beam and label; no death tracking |
 | FastUse | Implemented mode (new, gameplay unverified) — Local-world item-use delay cleared, not item consumption time |
 | FastBreak | Implemented mode (new, gameplay unverified) — Local-world positive mining speed multiplied by 1.8 |
-| AimAssist | Not ported — requires a dedicated Horizon implementation and runtime test |
+| AimAssist | Implemented mode (new, gameplay unverified) — Local practice mobs: gradual in-range aim while holding attack, line-of-sight test |
 | AutoClicker | Implemented mode (new, gameplay unverified) — Repeat vanilla attack clicks every three ticks while physical attack held |
 | TriggerBot | Implemented mode (new, gameplay unverified) — Vanilla attack when crosshair targets an entity, with game reach and cooldown |
-| KillAura | Not ported — requires a dedicated Horizon implementation and runtime test |
-| AutoArmor | Not ported — requires a dedicated Horizon implementation and runtime test |
+| KillAura | Implemented mode (new, gameplay unverified) — Local practice mobs: gradual target aim and vanilla attack when crosshair hits a mob |
+| AutoArmor | Implemented mode (new, gameplay unverified) — Inventory-open equipment upgrades via normal slot clicks, rank by material |
 | AutoCrystal | Not ported — requires a dedicated Horizon implementation and runtime test |
 | CrystalOptimized | Not ported — requires a dedicated Horizon implementation and runtime test |
-| AutoMace | Not ported — requires a dedicated Horizon implementation and runtime test |
+| AutoMace | Implemented mode (new, gameplay unverified) — Local-world hotbar mace selection while falling and holding attack |
 | Criticals | Not ported — requires a dedicated Horizon implementation and runtime test |
-| AutoTotem | Not ported — requires a dedicated Horizon implementation and runtime test |
+| AutoTotem | Implemented mode (new, gameplay unverified) — Inventory-open automatic placement into empty offhand via normal slot clicks |
 | AutoSign | Implemented mode (new, gameplay unverified) — Fill one line from explicitly set /down sign text and submit the open editor |
 | AntiBot | Not ported — requires a dedicated Horizon implementation and runtime test |
 | AntiVanish | Not ported — requires a dedicated Horizon implementation and runtime test |
@@ -35,7 +35,7 @@ Pinned Horizon Nightly 2026-11-13, `9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0`, l
 | AiChat | Not ported — requires a dedicated Horizon implementation and runtime test |
 | VerticePilot | Not ported — requires a dedicated Horizon implementation and runtime test |
 | AutoFish | Implemented mode (new, gameplay unverified) — Reel on local bobber nibble, timed recast; remote fishing remains unverified |
-| InstantRebreak | Not ported — requires a dedicated Horizon implementation and runtime test |
+| InstantRebreak | Implemented mode (new, gameplay unverified) — Hold normal attack on last targeted block if it reappears at the crosshair |
 | AutoTool | Implemented mode (new, gameplay unverified) — Select best matching hotbar tool by block and material heuristic; not enchantment-aware |
 | AutoMine | Implemented mode (new, gameplay unverified) — Hold vanilla attack while targeting a block, release on exit/toggle |
 | AutoBuild | Not ported — requires a dedicated Horizon implementation and runtime test |
@@ -55,13 +55,13 @@ Pinned Horizon Nightly 2026-11-13, `9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0`, l
 | BetterTooltips | Implemented mode — Item ID, count and damage from actual stack |
 | Fullbright | Implemented mode — Horizon built-in local-world fullbright; third-party server protection preserved |
 | FakeCoords | Implemented mode — Offset own HUD coordinates only; F3 and other screens pending |
-| Xray | Not ported — requires a dedicated Horizon implementation and runtime test |
+| Xray | Implemented mode (new, gameplay unverified) — Local-world selected block outlines through walls, configurable block ID; not full terrain filtering |
 | World | Implemented mode — Custom targeted block outline; skybox/darkening pending |
 | Viewmodel | Implemented mode — Fixed hand pose offset/scale |
 | Freecam | Implemented mode (new, gameplay unverified) — Detached render camera with WASD, Space/Shift and arrow keys; player input stopped |
 | FreeLook | Implemented mode (new, gameplay unverified) — Independent arrow-key camera offsets; normal movement remains |
 | Esp | Implemented mode — Native entity glow outline, not box/chams mode |
-| Chams | Not ported — requires a dedicated Horizon implementation and runtime test |
+| Chams | Implemented mode (new, gameplay unverified) — Local-world translucent through-wall entity boxes; not mesh coloring |
 | ItemEsp | Implemented mode — Native item outline |
 | NameTags | Implemented mode — Override native name-tag visibility; additional metadata pending |
 | Tracers | Implemented mode — Visible loaded mob tracers, depth tested |

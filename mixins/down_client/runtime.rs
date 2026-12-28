@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 use std::sync::{Mutex, OnceLock};
 pub const ID: &str = "down_client";
-pub const VERSION: &str = "0.3.0";
+pub const VERSION: &str = "0.4.0";
 pub const DESCRIPTION: &str = "Down Client Rust: modular HUD, movement, graphics, tooltips and navigation.";
-pub const MODULES: [&str; 46] = ["hud","fps","coordinates","cps","keystrokes","waypoints","zoom","sprint","sneak","parkour","safe-walk","viewmodel","no-render","no-interact","fake-coords","fullbright","fps-boost","nametags","esp","item-esp","storage-esp","block-esp","block-search","better-tooltips","world","name-censor","tracers","panic","freecam","free-look","auto-clicker","trigger-bot","auto-mine","auto-tool","fast-use","fast-break","auto-sign","auto-fish","auto-reconnect","inventory-tweaks","flight","no-slow","air-jump","speed","no-fall","base-finder"];
-pub const LABELS: [&str; 46] = ["HUD","FPS","Coordinates","CPS","Keystrokes","Waypoints","Zoom","Sprint","Sneak","Parkour","SafeWalk","Viewmodel","No Render","No Interact","Fake Coords","Fullbright","FPS Boost","Nametags","ESP (outline)","Item ESP","Storage ESP","Block ESP","Block Search","Better Tooltips","World (highlight)","Name Censor","Tracers (tracked entities)","Panic Mode","Freecam","FreeLook","AutoClicker (hold attack)","TriggerBot (crosshair)","AutoMine (hold toggle)","AutoTool (hotbar)","FastUse (local)","FastBreak (local)","AutoSign","AutoFish (local bobber)","AutoReconnect","InventoryTweaks (sort)","Flight (local)","NoSlow (local)","AirJump (local)","Speed (local)","NoFall (local)","BaseFinder (storage scan)"];
-pub const DEFAULTS: [bool;46] = [true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false];
+pub const MODULES: [&str; 54] = ["hud","fps","coordinates","cps","keystrokes","waypoints","zoom","sprint","sneak","parkour","safe-walk","viewmodel","no-render","no-interact","fake-coords","fullbright","fps-boost","nametags","esp","item-esp","storage-esp","block-esp","block-search","better-tooltips","world","name-censor","tracers","panic","freecam","free-look","auto-clicker","trigger-bot","auto-mine","auto-tool","fast-use","fast-break","auto-sign","auto-fish","auto-reconnect","inventory-tweaks","flight","no-slow","air-jump","speed","no-fall","base-finder","xray","chams","auto-armor","auto-totem","aim-assist","kill-aura","auto-mace","instant-rebreak"];
+pub const LABELS: [&str; 54] = ["HUD","FPS","Coordinates","CPS","Keystrokes","Waypoints","Zoom","Sprint","Sneak","Parkour","SafeWalk","Viewmodel","No Render","No Interact","Fake Coords","Fullbright","FPS Boost","Nametags","ESP (outline)","Item ESP","Storage ESP","Block ESP","Block Search","Better Tooltips","World (highlight)","Name Censor","Tracers (tracked entities)","Panic Mode","Freecam","FreeLook","AutoClicker (hold attack)","TriggerBot (crosshair)","AutoMine (hold toggle)","AutoTool (hotbar)","FastUse (local)","FastBreak (local)","AutoSign","AutoFish (local bobber)","AutoReconnect","InventoryTweaks (sort)","Flight (local)","NoSlow (local)","AirJump (local)","Speed (local)","NoFall (local)","BaseFinder (storage scan)","Xray (local target blocks)","Chams (local boxes)","AutoArmor (inventory open)","AutoTotem (inventory open)","AimAssist (local mobs)","KillAura (local mobs)","AutoMace (fall selection)","Instant Rebreak (last block)"];
+pub const DEFAULTS: [bool;54] = [true,true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false];
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Waypoint { pub name: String, pub dimension: String, pub pos: [f64;3] }
@@ -22,6 +22,7 @@ pub struct State {
     pub sort_before: Option<bool>,
     pub flight_before: Option<(bool,bool)>,
     pub jump_was: bool,
+    pub rebreak: Option<[i32;3]>,
     pub scan: Scan,
     pub fake_offset: [i32;3],
     pub target_block: String,
@@ -37,7 +38,7 @@ pub struct State {
     pub reminder: Option<(u64,String)>,
 }
 impl Default for State {
-    fn default() -> Self { Self {enabled:DEFAULTS,client_ticks:0,camera:None,look:[0.;2],mine_held:false,sign:String::new(),fish_due:0,reconnect_before:None,sort_before:None,flight_before:None,jump_was:false,scan:Scan::default(),fake_offset:[10000,0,10000],target_block:"minecraft:diamond_ore".into(),highlight:None,graphics:None,fullbright_before:None,censors:Vec::new(),zoom_held:false,zoom_factor:3.0,waypoints:Vec::new(),selected:None,ticks:0,reminder:None} }
+    fn default() -> Self { Self {enabled:DEFAULTS,client_ticks:0,camera:None,look:[0.;2],mine_held:false,sign:String::new(),fish_due:0,reconnect_before:None,sort_before:None,flight_before:None,jump_was:false,rebreak:None,scan:Scan::default(),fake_offset:[10000,0,10000],target_block:"minecraft:diamond_ore".into(),highlight:None,graphics:None,fullbright_before:None,censors:Vec::new(),zoom_held:false,zoom_factor:3.0,waypoints:Vec::new(),selected:None,ticks:0,reminder:None} }
 }
 static STATE: OnceLock<Mutex<State>> = OnceLock::new();
 pub fn state() -> std::sync::MutexGuard<'static,State> {
@@ -54,7 +55,7 @@ impl State {
         self.enabled.iter().map(|b|if *b {'1'}else{'0'}).collect()
     }
     pub fn load_settings(&mut self, raw: &str) {
-        if (raw.len()==7 || raw.len()==28 || raw.len()==MODULES.len()) && raw.bytes().all(|b| b==b'0'||b==b'1') {
+        if (raw.len()==7 || raw.len()==28 || raw.len()==46 || raw.len()==MODULES.len()) && raw.bytes().all(|b| b==b'0'||b==b'1') {
             for (i,b) in raw.bytes().enumerate(){self.enabled[i]=b==b'1';}
         }
     }
@@ -171,6 +172,19 @@ pub fn camera_step(cam:&mut CameraState, forward:f32,strafe:f32,up:f32,turn:f32,
 mod more_tests{
     use super::*;
     #[test] fn tool_chooses_type(){assert_eq!(tool_score("minecraft:oak_log","minecraft:diamond_pickaxe"),0);assert!(tool_score("minecraft:stone","minecraft:diamond_pickaxe")>tool_score("minecraft:stone","minecraft:wooden_pickaxe"));}
-    #[test] fn old_28_config(){let mut s=State::default();s.load_settings(&"1".repeat(28));assert!(s.enabled[27]);assert!(!s.enabled[28]);assert_eq!(s.settings_text().len(),46);}
+    #[test] fn old_28_config(){let mut s=State::default();s.load_settings(&"1".repeat(28));assert!(s.enabled[27]);assert!(!s.enabled[28]);assert_eq!(s.settings_text().len(),54);}
     #[test] fn camera_moves_and_clamps(){let mut c=CameraState{at:[0.;3],yaw:0.,pitch:88.,dimension:"overworld".into()};camera_step(&mut c,1.,0.,1.,0.,1.);assert_eq!(c.at,[0.,0.4,0.4]);assert_eq!(c.pitch,89.);}
+}
+
+pub fn armor_rank(item:&str,index:usize)->u8 {
+    let suffix=["_helmet","_chestplate","_leggings","_boots"][index];
+    if !item.ends_with(suffix){return 0;}
+    if item.contains("netherite"){6}else if item.contains("diamond"){5}else if item.contains("iron"){4}else if item.contains("chainmail"){3}else if item.contains("golden"){2}else if item.contains("leather"){1}else{0}
+}
+pub fn angle_delta(a:f32,b:f32)->f32{(b-a+180.).rem_euclid(360.)-180.}
+#[cfg(test)]
+mod equipment_tests{
+    use super::*;
+    #[test] fn armor_type(){assert_eq!(armor_rank("minecraft:diamond_boots",0),0);assert!(armor_rank("minecraft:diamond_boots",3)>armor_rank("minecraft:iron_boots",3));}
+    #[test] fn angle_wrap(){assert_eq!(angle_delta(359.,1.),2.);}
 }

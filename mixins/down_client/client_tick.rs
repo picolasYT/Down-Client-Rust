@@ -26,8 +26,33 @@ fn down_client_tick(game:&mut crate::game::Game<'_>){
         game.close_sign_editor();
         return;
     }
+    if on&&game.focused&&game.screen==crate::game::Screen::Inventory&&game.carried.is_none()&&now%5==0&&(s.active(48)||s.active(49)){
+        let armor=s.active(48);let totem=s.active(49);
+        drop(s);
+        use horizon_client::menu::Input;
+        if totem&&game.offhand.is_none(){
+            if let Some(slot)=game.inventory.iter().take(36).position(|v|v.as_ref().is_some_and(|v|v.item.as_ref()=="minecraft:totem_of_undying")){
+                if game.tweak_click(slot,0,Input::Pickup)&&!game.tweak_click(504,0,Input::Pickup){let _=game.tweak_click(slot,0,Input::Pickup);}
+                return;
+            }
+        }
+        if armor{
+            for i in 0..4{
+                let wearing=game.armor[i].as_ref().map_or(0,|v|m::armor_rank(&v.item,i));
+                let best=game.inventory.iter().take(36).enumerate().filter_map(|(slot,v)|v.as_ref().map(|v|(slot,m::armor_rank(&v.item,i)))).max_by_key(|(_,rank)|*rank);
+                if let Some((slot,_))=best.filter(|(_,rank)|*rank>wearing){
+                    if game.tweak_click(slot,0,Input::Pickup){
+                        let _=game.tweak_click(500+i,0,Input::Pickup);
+                        if game.carried.is_some(){let _=game.tweak_click(slot,0,Input::Pickup);}
+                    }
+                    return;
+                }
+            }
+        }
+        return;
+    }
     if !on||!game.native_playing()||!game.focused||game.player.is_none(){
-        s.camera=None;s.look=[0.;2];s.jump_was=false;s.fish_due=0;
+        s.camera=None;s.look=[0.;2];s.jump_was=false;s.fish_due=0;s.rebreak=None;
         if s.mine_held{s.mine_held=false;drop(s);let _=game.play_mouse(MouseButton::Left,false);}
         return;
     }
@@ -59,6 +84,32 @@ fn down_client_tick(game:&mut crate::game::Game<'_>){
         }
         if s.active(34){game.use_delay=0;}
     }
+    if local&&!detached&&(s.active(50)||s.active(51)){
+        let auto=s.active(51);
+        if auto||game.physical_buttons.contains(&MouseButton::Left){
+            if let Some(p)=game.native_player(){
+                let eye=[p.x,p.y+f64::from(game.eye),p.z];let mut best:Option<(f64,f32,f32)>=None;
+                for mob in game.mobs.iter().filter(|v|!v.removed&&v.kind.id.as_ref()!="minecraft:player").take(256){
+                    let dx=mob.position.x-eye[0];let dz=mob.position.z-eye[2];let dy=mob.position.y+0.9-eye[1];
+                    let distance=(dx*dx+dy*dy+dz*dz).sqrt();
+                    if !(0.4..=3.0).contains(&distance){continue;}
+                    let yaw=(-dx).atan2(dz).to_degrees() as f32;
+                    let pitch=(-dy).atan2(dx.hypot(dz)).to_degrees() as f32;
+                    let da=m::angle_delta(game.yaw,yaw);
+                    if !auto&&da.abs()>25.{continue;}
+                    if game.clip_ray(eye,[dx/distance,dy/distance,dz/distance],distance).is_some(){continue;}
+                    if best.as_ref().is_none_or(|(old,_,_)|distance<*old){best=Some((distance,yaw,pitch));}
+                }
+                if let Some((_,yaw,pitch))=best{
+                    game.yaw+=m::angle_delta(game.yaw,yaw).clamp(-12.,12.);
+                    game.pitch=(game.pitch+(pitch-game.pitch).clamp(-8.,8.)).clamp(-89.,89.);
+                }
+            }
+        }
+    }
+    if local&&!detached&&s.active(52)&&game.physical_buttons.contains(&MouseButton::Left)&&game.player.as_ref().is_some_and(|p|p.fall_distance>1.5){
+        if let Some(i)=game.inventory.iter().take(9).position(|v|v.as_ref().is_some_and(|v|v.item.as_ref()=="minecraft:mace")){game.selected=i;}
+    }
     let target=if !detached{game.pick()}else{None};
     let entity=if !detached{game.pick_entity_hit().flatten().is_some()}else{false};
     let attack=game.physical_buttons.contains(&MouseButton::Left);
@@ -71,11 +122,14 @@ fn down_client_tick(game:&mut crate::game::Game<'_>){
             if score>0{game.selected=best;}
         }
     }
-    let mining=!detached&&s.active(32)&&target.is_some()&&!entity&&!game.settings.toggle_attack;
+    if !detached&&s.active(53)&&attack{if let Some(hit)=target.as_ref(){s.rebreak=Some(hit.pos);}}
+    if !s.active(53){s.rebreak=None;}
+    let rebreak=!detached&&s.active(53)&&target.as_ref().is_some_and(|hit|s.rebreak==Some(hit.pos));
+    let mining=!detached&&(s.active(32)||rebreak)&&target.is_some()&&!entity&&!game.settings.toggle_attack;
     let release=s.mine_held&&!mining&&!attack;
     let begin=mining&&!s.mine_held&&!attack;
     s.mine_held=mining&&!attack;
-    let click=!detached&&now%3==0&&!game.settings.toggle_attack&&!mining&&((s.active(30)&&attack)||(s.active(31)&&entity));
+    let click=!detached&&now%3==0&&!game.settings.toggle_attack&&!mining&&((s.active(30)&&attack)||(s.active(31)&&entity)||(local&&s.active(51)&&game.mob_hit().is_some_and(|(i,_,_)|game.mobs[i].kind.id.as_ref()!="minecraft:player")));
     let rod=local&&game.main_hand_rod()&&!detached&&s.active(37)&&!game.settings.toggle_use;
     let mut fish=false;
     if rod {

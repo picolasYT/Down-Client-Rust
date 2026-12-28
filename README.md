@@ -1,4 +1,4 @@
-# Down Client Rust – Horizon Legacy 0.3.0
+# Down Client Rust – Horizon Legacy 0.4.0
 
 Experimental native Rust port for the **.hnmod** legacy format. Targets Nightly November 13 2026 (commit `9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0`, API 415). October legacy releases remain available under v0.1.0.
 
@@ -53,6 +53,16 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) for **every original built-in module**,
 - **Freecam** — Detached render camera with WASD, Space/Shift and arrow keys; player input stopped
 - **FreeLook** — Independent arrow-key camera offsets; normal movement remains
 - **BaseFinder** — Nearby storage count on HUD and outlines; no automatic remote base detection
+
+## New in 0.4.0 (gameplay not yet verified)
+- **Xray** — Local-world selected block outlines through walls, configurable block ID; not full terrain filtering
+- **Chams** — Local-world translucent through-wall entity boxes; not mesh coloring
+- **AutoArmor** — Inventory-open equipment upgrades via normal slot clicks, rank by material
+- **AutoTotem** — Inventory-open automatic placement into empty offhand via normal slot clicks
+- **AimAssist** — Local practice mobs: gradual in-range aim while holding attack, line-of-sight test
+- **KillAura** — Local practice mobs: gradual target aim and vanilla attack when crosshair hits a mob
+- **AutoMace** — Local-world hotbar mace selection while falling and holding attack
+- **InstantRebreak** — Hold normal attack on last targeted block if it reappears at the crosshair
 
 ## Commands
 - /down modules; /down toggle <module>
