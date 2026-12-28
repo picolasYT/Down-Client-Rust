@@ -2,6 +2,7 @@ fn down_movement(game:&crate::game::Game<'_>,forward:&mut f32,strafe:&mut f32,ju
     use crate::game::down_client as m;
     if !game.native_on(m::ID)||!game.native_playing(){return;}
     let s=m::state();
+    if s.active(28){*forward=0.;*strafe=0.;*jump=false;*sneak=false;return;}
     if s.active(8){*sneak=true;}
     if (!s.active(9)&&!s.active(10))||(*forward==0.0&&*strafe==0.0){return;}
     let Some(p)=game.native_player()else{return;};

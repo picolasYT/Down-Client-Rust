@@ -13,6 +13,8 @@ fn down_hud(game:&mut crate::game::Game<'_>,batch:&mut horizon_client::hud::HudB
         if let Some(b)=game.native_biome([p.x.floor() as i32,p.y.floor() as i32,p.z.floor() as i32]){lines.push(format!("Biome {}",b));}
         if let Some(c)=game.native_clock(){lines.push(format!("World time {}",c.day_time.rem_euclid(24000)));}
     }
+    if s.active(45){let n=s.scan.blocks.iter().filter(|(_,name)|m::storage_block(name)).count();lines.push(format!("Base scan | {} storage blocks nearby",n));}
+    if s.active(28)||s.active(29){lines.push("Camera: arrows, WASD, Space/Shift".into());}
     if s.active(3){let (a,b)=game.native_clicks();lines.push(format!("CPS L {} | R {}",a,b));}
     if s.active(4){
         let keys=["key.forward","key.left","key.back","key.right","key.jump"];

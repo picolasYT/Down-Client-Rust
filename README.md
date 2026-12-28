@@ -1,4 +1,4 @@
-# Down Client Rust – Horizon Legacy 0.2.0
+# Down Client Rust – Horizon Legacy 0.3.0
 
 Experimental native Rust port for the **.hnmod** legacy format. Targets Nightly November 13 2026 (commit `9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0`, API 415). October legacy releases remain available under v0.1.0.
 
@@ -34,6 +34,26 @@ Experimental native Rust port for the **.hnmod** legacy format. Targets Nightly 
 
 See [COMPATIBILITY.md](COMPATIBILITY.md) for **every original built-in module**, exact scope and unfinished modules. This is not full equivalence. No placeholder toggles for unfinished modules.
 
+## New in 0.3.0 (gameplay not yet verified)
+- **Flight** — Local-world ability flight; restore original state when disabled
+- **Speed** — Local-world bounded horizontal velocity multiplier
+- **NoSlow** — Local-world item-use movement slowdown disabled after vanilla body sync
+- **AirJump** — Local-world jump on a new Space press while airborne or grounded
+- **NoFall** — Local-world downward velocity cap and reduced accumulated fall distance; not immunity
+- **FastUse** — Local-world item-use delay cleared, not item consumption time
+- **FastBreak** — Local-world positive mining speed multiplied by 1.8
+- **AutoClicker** — Repeat vanilla attack clicks every three ticks while physical attack held
+- **TriggerBot** — Vanilla attack when crosshair targets an entity, with game reach and cooldown
+- **AutoMine** — Hold vanilla attack while targeting a block, release on exit/toggle
+- **AutoTool** — Select best matching hotbar tool by block and material heuristic; not enchantment-aware
+- **AutoSign** — Fill one line from explicitly set /down sign text and submit the open editor
+- **AutoFish** — Reel on local bobber nibble, timed recast; remote fishing remains unverified
+- **AutoReconnect** — Enable and restore Horizon's built-in reconnect setting
+- **InventoryTweaks** — Enable and restore Horizon's native container sorting buttons
+- **Freecam** — Detached render camera with WASD, Space/Shift and arrow keys; player input stopped
+- **FreeLook** — Independent arrow-key camera offsets; normal movement remains
+- **BaseFinder** — Nearby storage count on HUD and outlines; no automatic remote base detection
+
 ## Commands
 - /down modules; /down toggle <module>
 - /down waypoint add Base; /down waypoint select Base; /down waypoint list; /down waypoint remove Base
@@ -42,6 +62,8 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) for **every original built-in module**,
 - /down censor Username
 - /down remind 100 Test; /down cancel
 
+- /down sign Hello — set the AutoSign template
+
 Options > Mods > Down Client Rust exposes module toggles. C holds zoom; scroll adjusts zoom; right Shift toggles HUD; End toggles panic mode.
 
-Install the .hnmod using a compatible legacy Horizon instance. Review the Rust sources before accepting the launcher's trust prompt: native mods are unsandboxed and run with the user's permissions. No Minecraft assets or game executables are included. Run `cargo test` for unit tests, `python tools/package.py` to reproduce the bundle. CI stages the pinned source, publishes an explicitly experimental prerelease, and compiles the staged client. Graphical gameplay requires separate verification.
+Install the .hnmod using a compatible legacy Horizon instance. Review the Rust sources before accepting the launcher's trust prompt: native mods are unsandboxed and run with the user's permissions. No Minecraft assets or game executables are included. Run `cargo test` for unit tests, `python tools/package.py` to reproduce the bundle. CI stages the pinned source, compiles the staged client, and publishes an explicitly experimental prerelease only after a successful build. Graphical gameplay requires separate verification.

@@ -9,9 +9,9 @@ fn down_world_draw(game:&crate::game::Game<'_>,camera:[f64;3],primitives:&mut ho
             primitives.text([w.pos[0],w.pos[1]+2.0,w.pos[2]],w.name.clone(),0xFF57C7FF,1.0).background();
         }
     }}
-    if s.active(20)||s.active(21){
+    if s.active(20)||s.active(21)||s.active(45){
         for (q,name) in s.scan.blocks.iter().take(256){
-            let color=if s.active(20)&&m::storage_block(name){0xFFFFBA68}else if s.active(21)&&name==&s.target_block{0xFF57C7FF}else{continue};
+            let color=if (s.active(20)||s.active(45))&&m::storage_block(name){0xFFFFBA68}else if s.active(21)&&name==&s.target_block{0xFF57C7FF}else{continue};
             let a=q.map(f64::from);let b=a.map(|v|v+1.0);
             primitives.box_outline(a,b,color,1.5);
         }

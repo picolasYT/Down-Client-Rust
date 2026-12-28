@@ -1,6 +1,6 @@
 [mod]
 id = "down_client"
-version = "0.2.0"
+version = "0.3.0"
 priority = 100
 
 [compatibility]
@@ -234,3 +234,33 @@ kind = "HEAD"
 target = "horizon_client::game::native_hooks::Game<'_>::native_render_fog"
 helper = "fog.rs"
 bindings = [{ name = "game", ty = "&crate::game::Game<'_>", value = "self" }, { name = "fog_type", ty = "horizon_client::fog::FogType", value = "fog_type" }, { name = "fog", ty = "&mut horizon_client::fog::FogData", value = "&mut *fog" }]
+
+[[injection]]
+id = "camera"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_camera_pose"
+helper = "camera.rs"
+bindings = [
+  {name="game",ty="&crate::game::Game<'_>",value="self"},
+  {name="position",ty="&mut [f64;3]",value="&mut *position"},
+  {name="yaw",ty="&mut f32",value="&mut *yaw"},
+  {name="pitch",ty="&mut f32",value="&mut *pitch"},
+]
+[[injection]]
+id = "client_tick"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_client_tick_pre"
+helper = "client_tick.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+[[injection]]
+id = "no_slow"
+kind = "RETURN"
+target = "horizon_client::game::Game<'_>::sync_player_body"
+helper = "no_slow.rs"
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+[[injection]]
+id = "break_speed"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::Game<'_>::native_break_speed"
+helper = "break_speed.rs"
+bindings = [{name="game",ty="&crate::game::Game<'_>",value="self"},{name="speed",ty="&mut f32",value="&mut *speed"}]

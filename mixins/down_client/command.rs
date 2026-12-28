@@ -19,8 +19,9 @@ fn down_command(game:&mut crate::game::Game<'_>,command:&str,ran:&mut bool){
         Some("coords")=>{let v=args.map(str::parse::<i32>).collect::<Result<Vec<_>,_>>();match v{Ok(v) if v.len()==3=>{s.fake_offset=[v[0],v[1],v[2]];"HUD coordinate offset applied.".into()},_=>"Usage: /down coords <x> <y> <z>".into()}},
         Some("censor")=>{let n=args.next().unwrap_or("");if !n.is_empty()&&n.len()<=32&&n.chars().all(|c|c.is_ascii_alphanumeric()||c=='_')&&s.censors.len()<100{s.censors.push(n.into());"Added local chat alias.".into()}else{"Usage: /down censor <username>".into()}},
         Some("remind")=>{let ticks=args.next().and_then(|a|a.parse::<u64>().ok()).unwrap_or(0);let body=args.collect::<Vec<_>>().join(" ");if s.schedule(ticks,body){"Local reminder scheduled.".into()}else{"Usage: /down remind <1-72000 ticks> <message>".into()}},
+        Some("sign")=>{let msg=args.collect::<Vec<_>>().join(" ");if msg.is_empty()||msg.chars().count()>15{"Usage: /down sign <1-15 characters>".into()}else{s.sign=msg;"AutoSign template set.".into()}},
         Some("cancel")=>{s.reminder=None;"Reminder cancelled.".into()},
-        _=>"/down modules | toggle <module> | waypoint add/remove/select/list | search <block-id> | coords <x> <y> <z> | censor <name> | remind <ticks> <message> | cancel".into(),
+        _=>"/down modules | toggle <module> | waypoint add/remove/select/list | search <block-id> | coords <x> <y> <z> | censor <name> | remind <ticks> <message> | sign <text> | cancel".into(),
     };
     drop(s);game.native_chat(&format!("[Down] {}",message));
 }
