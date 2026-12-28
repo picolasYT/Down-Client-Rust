@@ -257,7 +257,7 @@ id = "no_slow"
 kind = "RETURN"
 target = "horizon_client::game::Game<'_>::sync_player_body"
 helper = "no_slow.rs"
-bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"}]
+bindings = [{name="game",ty="&mut crate::game::Game<'_>",value="&mut *self"},{name="value",ty="()",value="$value"}]
 [[injection]]
 id = "break_speed"
 kind = "HEAD"
