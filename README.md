@@ -1,4 +1,4 @@
-# Down Client Rust – Horizon Legacy 0.4.0
+# Down Client Rust – Horizon Legacy 0.4.1
 
 Experimental native Rust port for the **.hnmod** legacy format. Targets Nightly November 13 2026 (commit `9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0`, API 415). October legacy releases remain available under v0.1.0.
 
@@ -77,3 +77,6 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) for **every original built-in module**,
 Options > Mods > Down Client Rust exposes module toggles. C holds zoom; scroll adjusts zoom; right Shift toggles HUD; End toggles panic mode.
 
 Install the .hnmod using a compatible legacy Horizon instance. Review the Rust sources before accepting the launcher's trust prompt: native mods are unsandboxed and run with the user's permissions. No Minecraft assets or game executables are included. Run `cargo test` for unit tests, `python tools/package.py` to reproduce the bundle. CI stages the pinned source, compiles the staged client, and publishes an explicitly experimental prerelease only after a successful build. Graphical gameplay requires separate verification.
+
+## Picolas Rust: Mod Menu pin conflict
+If Mod Menu shows pin `6475f62` but Down Client uses `9f42064`, remove the old Mod Menu HNMOD from the native mods folder and replace it with the separately packaged `mod-menu-0.3.6-9f42064.hnmod` from this release. Both have the same Horizon revision. See [compatibility port](compat/README.md). Do not keep duplicate mods with the same ID. This also fixes the Rust String type-inference errors from the previous 0.4.0 attempt.

@@ -89,7 +89,7 @@ fn down_client_tick(game:&mut crate::game::Game<'_>){
         if auto||game.physical_buttons.contains(&MouseButton::Left){
             if let Some(p)=game.native_player(){
                 let eye=[p.x,p.y+f64::from(game.eye),p.z];let mut best:Option<(f64,f32,f32)>=None;
-                for mob in game.mobs.iter().filter(|v|!v.removed&&v.kind.id.as_ref()!="minecraft:player").take(256){
+                for mob in game.mobs.iter().filter(|v|!v.removed&&v.kind.id.as_str()!="minecraft:player").take(256){
                     let dx=mob.position.x-eye[0];let dz=mob.position.z-eye[2];let dy=mob.position.y+0.9-eye[1];
                     let distance=(dx*dx+dy*dy+dz*dz).sqrt();
                     if !(0.4..=3.0).contains(&distance){continue;}
@@ -129,7 +129,7 @@ fn down_client_tick(game:&mut crate::game::Game<'_>){
     let release=s.mine_held&&!mining&&!attack;
     let begin=mining&&!s.mine_held&&!attack;
     s.mine_held=mining&&!attack;
-    let click=!detached&&now%3==0&&!game.settings.toggle_attack&&!mining&&((s.active(30)&&attack)||(s.active(31)&&entity)||(local&&s.active(51)&&game.mob_hit().is_some_and(|(i,_,_)|game.mobs[i].kind.id.as_ref()!="minecraft:player")));
+    let click=!detached&&now%3==0&&!game.settings.toggle_attack&&!mining&&((s.active(30)&&attack)||(s.active(31)&&entity)||(local&&s.active(51)&&game.mob_hit().is_some_and(|(i,_,_)|game.mobs[i].kind.id.as_str()!="minecraft:player")));
     let rod=local&&game.main_hand_rod()&&!detached&&s.active(37)&&!game.settings.toggle_use;
     let mut fish=false;
     if rod {
