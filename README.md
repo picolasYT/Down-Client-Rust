@@ -37,7 +37,7 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) for **every original built-in module**,
 ## New in 0.3.0 (gameplay not yet verified)
 - **Flight** — Local-world ability flight; restore original state when disabled
 - **Speed** — Local-world bounded horizontal velocity multiplier
-- **NoSlow** — Local-world item-use movement slowdown disabled after vanilla body sync
+- **NoSlow** — Local-world bounded movement-speed compensation while using an item; partial, not full slowdown removal
 - **AirJump** — Local-world jump on a new Space press while airborne or grounded
 - **NoFall** — Local-world downward velocity cap and reduced accumulated fall distance; not immunity
 - **FastUse** — Local-world item-use delay cleared, not item consumption time

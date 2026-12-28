@@ -12,7 +12,7 @@ Pinned Horizon Nightly 2026-11-13, `9f42064c11efe7ef3e5ed2baad7ddc2a3b36eea0`, l
 | EntityControl | Not ported — requires a dedicated Horizon implementation and runtime test |
 | InvMove | Not ported — requires a dedicated Horizon implementation and runtime test |
 | Sneak | Implemented mode — Vanilla hold sneak |
-| NoSlow | Implemented mode (new, gameplay unverified) — Local-world item-use movement slowdown disabled after vanilla body sync |
+| NoSlow | Implemented mode (new, gameplay unverified) — Local-world bounded movement-speed compensation while using an item; partial, not full slowdown removal |
 | AirJump | Implemented mode (new, gameplay unverified) — Local-world jump on a new Space press while airborne or grounded |
 | NoClip | Not ported — requires a dedicated Horizon implementation and runtime test |
 | Waypoints | Implemented mode — Session-local navigation, HUD, world beam and label; no death tracking |
