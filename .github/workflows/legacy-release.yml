@@ -30,7 +30,10 @@ jobs:
           git -C /tmp/horizon remote add origin https://github.com/horizon-rust/horizon.git
           git -C /tmp/horizon fetch --depth=1 origin ba6344a59cb9e755b730dcf02285fc0d33b97d3c
           git -C /tmp/horizon checkout --detach FETCH_HEAD
-          echo ba6344a59cb9e755b730dcf02285fc0d33b97d3c > /tmp/horizon/.horizon-revision
+          mkdir -p /tmp/horizon-source
+          git -C /tmp/horizon archive HEAD | tar -x -C /tmp/horizon-source
+          find /tmp/horizon-source -type l -delete
+          echo ba6344a59cb9e755b730dcf02285fc0d33b97d3c > /tmp/horizon-source/.horizon-revision
           git init /tmp/horizon-mixins
           git -C /tmp/horizon-mixins remote add origin https://github.com/horizon-rust/horizon-mixins.git
           git -C /tmp/horizon-mixins fetch --depth=1 origin d9c83d7096b7ea5b83678da2efdfd6161f74997e
@@ -38,7 +41,14 @@ jobs:
       - name: Stage exact mixins
         run: |
           cargo +stable build --locked --manifest-path /tmp/horizon-mixins/Cargo.toml -p horizon-mixins-cli
-          /tmp/horizon-mixins/target/debug/horizon-mixins apply --workspace /tmp/horizon --mods "$GITHUB_WORKSPACE/mixins" --out /tmp/horizon-staged
+          /tmp/horizon-mixins/target/debug/horizon-mixins apply --workspace /tmp/horizon-source --mods "$GITHUB_WORKSPACE/mixins" --out /tmp/horizon-staged
+      - name: Publish staged legacy HNMOD prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v0.1.0 >/dev/null 2>&1; then
+            gh release create v0.1.0 target/down-client-0.1.0.hnmod target/SHA256SUMS --title "Down Client Rust 0.1.0 – Legacy Horizon" --notes "Experimental source-native HNMOD. Rust core tests and native mixin staging passed. Full Horizon native build and graphical gameplay not yet verified. First milestone, not full Java parity." --prerelease
+          fi
       - name: Native client build
         run: |
           sudo apt-get update
@@ -50,6 +60,7 @@ jobs:
         run: |
           if gh release view v0.1.0 >/dev/null 2>&1; then
             gh release upload v0.1.0 target/down-client-0.1.0.hnmod target/SHA256SUMS --clobber
+            gh release edit v0.1.0 --notes "Experimental source-native HNMOD. Rust core tests and patched native client build passed; graphical gameplay not verified. First milestone, not full Java parity."
           else
             gh release create v0.1.0 target/down-client-0.1.0.hnmod target/SHA256SUMS --title "Down Client Rust 0.1.0 – Legacy Horizon" --notes "Experimental source-native HNMOD for Horizon legacy Nightly ba6344a59cb9e755b730dcf02285fc0d33b97d3c. Core tests and patched native client build passed; graphical gameplay not verified. First milestone, not full Java parity." --prerelease
           fi
